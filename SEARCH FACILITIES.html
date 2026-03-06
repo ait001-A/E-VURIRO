@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TeleHealth Rwanda | Find Health Facilities</title>
+
+<meta name="description" content="Find nearby hospitals and health centers in Rwanda">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+font-family: 'Inter', sans-serif;
+background:#f9fafb;
+}
+
+#map{
+height:520px;
+border-radius:16px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- HEADER -->
+
+<header class="bg-white shadow-sm sticky top-0 z-50">
+
+<div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+<div class="flex items-center gap-2">
+<h1 class="text-2xl font-bold text-emerald-600">TeleHealth</h1>
+<span class="text-xl">🇷🇼</span>
+</div>
+
+<nav class="flex gap-8 text-gray-700 font-medium">
+
+<a href="home.html" class="hover:text-emerald-600">Home</a>
+<a href="resources.html" class="hover:text-emerald-600">Resources</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<!-- MAIN -->
+
+<main class="flex-1 py-14 px-6">
+
+<div class="max-w-5xl mx-auto">
+
+<div class="text-center mb-12">
+
+<h2 class="text-4xl font-bold text-gray-900 mb-3">
+Find Health Facilities in Rwanda
+</h2>
+
+<p class="text-gray-600 text-lg">
+Click a hospital on the map or search for one below.
+</p>
+
+</div>
+
+
+<!-- SEARCH CARD -->
+
+<div class="bg-white p-8 rounded-3xl shadow-lg mb-10">
+
+<input id="searchBox" list="facilitiesList"
+class="w-full border border-gray-300 px-5 py-4 rounded-xl text-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+placeholder="Search or click a hospital marker">
+
+<datalist id="facilitiesList">
+
+<option value="CHUK Hospital">
+<option value="King Faisal Hospital">
+<option value="Rwanda Military Hospital">
+<option value="Muhima Hospital">
+<option value="Kibagabaga Hospital">
+<option value="Butaro Hospital">
+<option value="Nyamata Hospital">
+<option value="Gisenyi Hospital">
+
+</datalist>
+
+
+<label class="flex items-center gap-3 mt-6 text-gray-700 cursor-pointer">
+
+<input type="checkbox" id="useLocation" class="w-5 h-5">
+
+Use my current location
+
+</label>
+
+
+<button id="nextBtn"
+class="mt-7 w-full bg-emerald-600 text-white py-4 rounded-xl text-lg font-semibold hover:bg-emerald-700">
+
+Next → Continue
+
+</button>
+
+</div>
+
+
+<!-- MAP -->
+
+<div id="map"></div>
+
+</div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="bg-gray-900 text-gray-400 py-10 text-center">
+
+<h3 class="text-white text-xl font-bold mb-3">TeleHealth Rwanda 🇷🇼</h3>
+
+<p class="text-sm mb-3">
+Virtual healthcare access platform
+</p>
+
+<p class="text-xs">
+© 2026 TeleHealth Rwanda
+</p>
+
+</footer>
+
+
+<!-- GOOGLE MAPS -->
+
+<script async
+src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBAFXx8_LyTXOvtUSXkQGqCvEZ7WH-Low8&callback=initMap">
+</script>
+
+
+<script>
+
+const facilities = [
+
+{ name:"CHUK Hospital",lat:-1.9441,lng:30.0894,type:"Teaching"},
+{ name:"King Faisal Hospital",lat:-1.9500,lng:30.0600,type:"Referral"},
+{ name:"Rwanda Military Hospital",lat:-1.9700,lng:30.1200,type:"Military"},
+{ name:"Muhima Hospital",lat:-1.9681,lng:30.0730,type:"District"},
+{ name:"Kibagabaga Hospital",lat:-1.9300,lng:30.1300,type:"District"},
+{ name:"Butaro Hospital",lat:-1.4000,lng:29.9000,type:"District"},
+{ name:"Nyamata Hospital",lat:-2.2000,lng:30.1500,type:"District"},
+{ name:"Gisenyi Hospital",lat:-1.7090,lng:29.2577,type:"District"}
+
+];
+
+let map;
+let markers=[];
+
+function initMap(){
+
+const rwandaCenter={lat:-1.94,lng:30.06};
+
+map=new google.maps.Map(document.getElementById("map"),{
+
+zoom:8,
+center:rwandaCenter
+
+});
+
+
+facilities.forEach((facility,i)=>{
+
+const marker=new google.maps.Marker({
+
+position:{lat:facility.lat,lng:facility.lng},
+map:map,
+title:facility.name
+
+});
+
+markers.push(marker);
+
+const info=new google.maps.InfoWindow({
+
+content:`
+<strong>${facility.name}</strong><br>
+${facility.type}<br>
+<a target="_blank"
+href="https://www.google.com/maps/dir/?api=1&destination=${facility.lat},${facility.lng}">
+Navigate
+</a>
+`
+
+});
+
+marker.addListener("click",()=>{
+
+info.open(map,marker);
+
+document.getElementById("searchBox").value=facility.name;
+
+map.setZoom(13);
+map.setCenter(marker.getPosition());
+
+});
+
+});
+
+setupLocation();
+
+}
+
+
+function setupLocation(){
+
+const checkbox=document.getElementById("useLocation");
+
+checkbox.addEventListener("change",()=>{
+
+if(!checkbox.checked)return;
+
+if(!navigator.geolocation){
+
+alert("Location not supported.");
+
+return;
+
+}
+
+navigator.geolocation.getCurrentPosition(
+
+(pos)=>{
+
+const userLat=pos.coords.latitude;
+const userLng=pos.coords.longitude;
+
+const userPos={lat:userLat,lng:userLng};
+
+map.setCenter(userPos);
+map.setZoom(11);
+
+new google.maps.Marker({
+
+position:userPos,
+map:map,
+title:"Your location",
+icon:"http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+
+});
+
+detectNearby(userLat,userLng);
+
+},
+
+()=>{
+
+alert("Location permission denied.");
+checkbox.checked=false;
+
+}
+
+);
+
+});
+
+}
+
+
+
+function detectNearby(userLat,userLng){
+
+facilities.forEach((facility,i)=>{
+
+const distance=getDistance(userLat,userLng,facility.lat,facility.lng);
+
+if(distance<50){
+
+markers[i].setIcon("http://maps.google.com/mapfiles/ms/icons/green-dot.png");
+
+}
+
+});
+
+}
+
+
+
+function getDistance(lat1,lon1,lat2,lon2){
+
+const R=6371;
+
+const dLat=(lat2-lat1)*Math.PI/180;
+const dLon=(lon2-lon1)*Math.PI/180;
+
+const a=
+
+Math.sin(dLat/2)*Math.sin(dLat/2)+
+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*
+Math.sin(dLon/2)*Math.sin(dLon/2);
+
+const c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+
+return R*c;
+
+}
+
+
+
+document.getElementById("nextBtn").addEventListener("click",()=>{
+
+const selected=document.getElementById("searchBox").value.trim();
+
+if(!selected){
+
+alert("Please select a health facility.");
+
+return;
+
+}
+
+window.location.href="fillform.html?facility="+encodeURIComponent(selected);
+
+});
+
+</script>
+
+</body>
+</html>

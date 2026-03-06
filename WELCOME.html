@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TeleHealth Rwanda - Consult licensed doctors instantly from anywhere in Rwanda. Secure video calls, e-prescriptions &amp; more.">
+    <title>TeleHealth Rwanda | Your Health, Our Priority</title>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(16, 185, 129, 0.75), rgba(16, 185, 129, 0.75)), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .btn-primary {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgb(16 185 129 / 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-x-3">
+                <div class="text-3xl font-bold tracking-tight text-emerald-600">TeleHealth</div>
+                <span class="text-2xl">🇷🇼</span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-x-8 text-sm font-medium text-gray-700">
+                <a href="mission.html" class="hover:text-emerald-600 transition-colors">Mission</a>
+                <a href="vision.html" class="hover:text-emerald-600 transition-colors">Vision</a>
+                <a href="#" class="hover:text-emerald-600 transition-colors">For Doctors</a>
+            </nav>
+
+            <div class="flex items-center gap-x-4">
+                <a href="login.html" 
+                   class="text-sm font-semibold text-gray-700 hover:text-emerald-600 transition-colors">Log in</a>
+                <a href="login.html" 
+                   class="btn-primary px-8 py-3 bg-emerald-600 text-white rounded-2xl font-semibold text-sm tracking-wide">
+                    Get Started
+                </a>
+                
+                <!-- Hamburger -->
+                <button id="mobile-btn" class="md:hidden text-2xl text-gray-700">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-white z-40 pt-20 px-6">
+        <div class="flex flex-col gap-6 text-lg font-medium">
+            <a href="mission.html" class="py-2 border-b">Mission</a>
+            <a href="vision.html" class="py-2 border-b">Vision</a>
+            <a href="#" class="py-2 border-b">For Doctors</a>
+            <a href="login.html" class="mt-6 btn-primary text-center py-4 bg-emerald-600 text-white rounded-2xl">Get Started</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <main class="hero-bg min-h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-3xl text-sm mb-6">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Proudly serving Rwanda • MOH aligned</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
+                    Your health,<br>just a tap away
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-10">
+                    Connect with licensed doctors in Rwanda instantly.<br>
+                    Video consultations • e-Prescriptions • Secure &amp; private.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="login.html" 
+                       class="btn-primary px-10 py-4 bg-white text-emerald-700 rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 hover:bg-gray-100">
+                        <i class="fa-solid fa-user"></i>
+                        Start as Patient
+                    </a>
+                    <a href="hcc.html" 
+                       class="btn-primary px-10 py-4 border-2 border-white text-white rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 hover:bg-white/10">
+                        ACCESS HCC
+                    </a>
+                </div>
+
+                <!-- Trust bar -->
+                <div class="mt-16 flex flex-wrap gap-x-8 gap-y-4 text-sm">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-check text-emerald-300 text-xl"></i>
+                        <span>National ID login</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-check text-emerald-300 text-xl"></i>
+                        <span>MTN &amp; Airtel ready</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-check text-emerald-300 text-xl"></i>
+                        <span>256-bit encryption</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-white text-2xl font-bold mb-4">TeleHealth <span class="text-emerald-500">🇷🇼</span></div>
+                    <p class="text-sm">Rwanda's trusted telehealth platform.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="mission.html" class="hover:text-white">Mission</a></li>
+                        <li><a href="vision.html" class="hover:text-white">Vision</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>+250 788 123 456</li>
+                        <li>info@telehealth.rw</li>
+                        <li>Kigali, Rwanda</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Privacy Policy</li>
+                        <li>Data Protection (Law 058/2021)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-xs">
+                &copy; 2026 TeleHealth Rwanda. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind config
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981'
+                    }
+                }
+            }
+        }
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+    </script>
+</body>
+</html>

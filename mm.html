@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TeleHealth Rwanda | Find Health Facilities</title>
+
+<meta name="description" content="Find nearby hospitals and health centers in Rwanda">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body{
+    font-family: 'Inter', sans-serif;
+    background:#f9fafb;
+}
+
+#map{
+    height:520px;
+    border-radius:16px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-bold text-emerald-600">TeleHealth</h1>
+            <span class="text-xl">🇷🇼</span>
+        </div>
+        <nav class="flex gap-8 text-gray-700 font-medium">
+            <a href="home.html" class="hover:text-emerald-600">Home</a>
+            <a href="resources.html" class="hover:text-emerald-600">Resources</a>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex-1 py-14 px-6">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-3">
+                Find Health Facilities in Rwanda
+            </h2>
+            <p class="text-gray-600 text-lg">
+                Click a hospital on the map or search for one below.
+            </p>
+        </div>
+
+        <!-- SEARCH CARD -->
+        <div class="bg-white p-8 rounded-3xl shadow-lg mb-10">
+            <input id="searchBox" list="facilitiesList"
+                   class="w-full border border-gray-300 px-5 py-4 rounded-xl text-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                   placeholder="Search or click a hospital marker">
+
+            <datalist id="facilitiesList">
+                <!-- Kigali City -->
+                <option value="Kacyiru District Hospital">
+                <option value="Kibagabaga Level Two Teaching Hospital">
+                <option value="Kigali Mental Health Referral Center">
+                <option value="King Faisal Hospital">
+                <option value="Ndera Neuropsychiatric Hospital">
+                <option value="Inkurunziza Orthopedic Specialized Hospital">
+                <option value="Masaka District Hospital">
+                <option value="Rwanda Military Referral and Teaching Hospital">
+                <option value="Kigali University Teaching Hospital (CHUK)">
+                <option value="Muhima District Hospital">
+                <option value="Nyarugenge District Hospital">
+
+                <!-- Southern Province -->
+                <option value="Gakoma District Hospital">
+                <option value="Kibilizi District Hospital">
+                <option value="Butare University Teaching Hospital (CHUB)">
+                <option value="Huye Isange Teaching Hospital Center">
+                <option value="Kabutare District Hospital">
+                <option value="Remera-Rukoma District Hospital">
+                <option value="Kabgayi Level Two Teaching Hospital">
+                <option value="Nyabikenke District Hospital">
+                <option value="Kaduha District Hospital">
+                <option value="Kigeme District Hospital">
+                <option value="HVP Gatagara Specialized Orthopedic & Rehabilitation Hospital">
+                <option value="Nyanza District Hospital">
+                <option value="Munini District Hospital">
+                <option value="Gitwe District Hospital">
+                <option value="Ruhango Provincial Hospital">
+
+                <!-- Northern Province -->
+                <option value="Butaro Level Two Teaching Hospital">
+                <option value="Gatonde District Hospital">
+                <option value="Nemba District Hospital">
+                <option value="Ruli District Hospital">
+                <option value="Byumba Level Two Teaching Hospital">
+                <option value="Ruhengeri Level Two Teaching Hospital">
+                <option value="Kinihira Provincial Hospital">
+                <option value="Rutongo District Hospital">
+
+                <!-- Western Province -->
+                <option value="Kibuye Referral Hospital">
+                <option value="Kirinda District Hospital">
+                <option value="Mugonero District Hospital">
+                <option value="Kabaya District Hospital">
+                <option value="Muhororo District Hospital">
+                <option value="Shyira District Hospital">
+                <option value="Bushenge Provincial Hospital">
+                <option value="Kibogora Level Two Teaching Hospital">
+                <option value="Gisenyi District Hospital">
+                <option value="Gihundwe District Hospital">
+                <option value="Mibilizi District Hospital">
+                <option value="Murunda District Hospital">
+
+                <!-- Eastern Province -->
+                <option value="Nyamata Level Two Teaching Hospital">
+                <option value="Rilima Orthopedic Specialized Hospital">
+                <option value="Kiziguro District Hospital">
+                <option value="Ngagarama District Hospital">
+                <option value="Gahini District Hospital">
+                <option value="Rwinkwavu District Hospital">
+                <option value="Kirehe District Hospital">
+                <option value="Kibungo Level Two Teaching Hospital">
+                <option value="Gatunda District Hospital">
+                <option value="Nyagatere District Hospital">
+                <option value="Rwamagana Level Two Teaching Hospital">
+            </datalist>
+
+            <label class="flex items-center gap-3 mt-6 text-gray-700 cursor-pointer">
+                <input type="checkbox" id="useLocation" class="w-5 h-5">
+                Use my current location
+            </label>
+
+            <button id="nextBtn"
+                    class="mt-7 w-full bg-emerald-600 text-white py-4 rounded-xl text-lg font-semibold hover:bg-emerald-700">
+                Next → Continue
+            </button>
+        </div>
+
+        <!-- MAP -->
+        <div id="map"></div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-400 py-10 text-center mt-auto">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-white text-2xl font-bold mb-4">TeleHealth <span class="text-emerald-500">🇷🇼</span></div>
+        <p class="text-sm mb-6">Rwanda's trusted platform for virtual healthcare</p>
+        <div class="text-xs">
+            © 2026 TeleHealth Rwanda. All rights reserved.<br>
+            Kigali, Rwanda | +250 788 123 456 | info@telehealth.rw
+        </div>
+    </div>
+</footer>
+
+<!-- Google Maps API -->
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBAFXx8_LyTXOvtUSXkQGqCvEZ7WH-Low8&callback=initMap"></script>
+
+<script>
+// Full list of hospitals from your tables
+const facilities = [
+    // Kigali City
+    { name: "Kacyiru District Hospital", lat: -1.950, lng: 30.080, type: "District Hospital" },
+    { name: "Kibagabaga Level Two Teaching Hospital", lat: -1.930, lng: 30.130, type: "Level Two Teaching Hospital" },
+    { name: "Kigali Mental Health Referral Center", lat: -1.920, lng: 30.150, type: "Specialized Hospital" },
+    { name: "King Faisal Hospital", lat: -1.950, lng: 30.060, type: "Teaching Hospital" },
+    { name: "Ndera Neuropsychiatric Hospital", lat: -1.920, lng: 30.150, type: "Teaching Hospital" },
+    { name: "Inkurunziza Orthopedic Specialized Hospital", lat: -1.986, lng: 30.205, type: "Specialized Hospital" },
+    { name: "Masaka District Hospital", lat: -1.992, lng: 30.212, type: "District Hospital" },
+    { name: "Rwanda Military Referral and Teaching Hospital", lat: -1.970, lng: 30.120, type: "Teaching Hospital" },
+    { name: "Kigali University Teaching Hospital (CHUK)", lat: -1.944, lng: 30.089, type: "University Teaching Hospital" },
+    { name: "Muhima District Hospital", lat: -1.968, lng: 30.073, type: "District Hospital" },
+    { name: "Nyarugenge District Hospital", lat: -1.950, lng: 30.060, type: "District Hospital" },
+
+    // Southern Province
+    { name: "Gakoma District Hospital", lat: -2.350, lng: 29.550, type: "District Hospital" },
+    { name: "Kibilizi District Hospital", lat: -2.400, lng: 29.700, type: "District Hospital" },
+    { name: "Butare University Teaching Hospital (CHUB)", lat: -2.597, lng: 29.739, type: "University Teaching Hospital" },
+    { name: "Huye Isange Teaching Hospital Center", lat: -2.600, lng: 29.740, type: "Specialized Hospital" },
+    { name: "Kabutare District Hospital", lat: -2.620, lng: 29.750, type: "District Hospital" },
+    { name: "Remera-Rukoma District Hospital", lat: -2.150, lng: 29.900, type: "District Hospital" },
+    { name: "Kabgayi Level Two Teaching Hospital", lat: -2.100, lng: 29.750, type: "Level Two Teaching Hospital" },
+    { name: "Nyabikenke District Hospital", lat: -2.050, lng: 29.800, type: "District Hospital" },
+    { name: "Kaduha District Hospital", lat: -2.350, lng: 29.550, type: "District Hospital" },
+    { name: "Kigeme District Hospital", lat: -2.400, lng: 29.650, type: "District Hospital" },
+    { name: "HVP Gatagara Specialized Orthopedic & Rehabilitation Hospital", lat: -2.200, lng: 29.800, type: "Specialized Hospital" },
+    { name: "Nyanza District Hospital", lat: -2.350, lng: 29.750, type: "District Hospital" },
+    { name: "Munini District Hospital", lat: -2.500, lng: 29.600, type: "District Hospital" },
+    { name: "Gitwe District Hospital", lat: -2.100, lng: 29.750, type: "District Hospital" },
+    { name: "Ruhango Provincial Hospital", lat: -2.200, lng: 29.800, type: "Provincial Hospital" },
+
+    // Northern Province
+    { name: "Butaro Level Two Teaching Hospital", lat: -1.400, lng: 29.900, type: "Level Two Teaching Hospital" },
+    { name: "Gatonde District Hospital", lat: -1.550, lng: 29.850, type: "District Hospital" },
+    { name: "Nemba District Hospital", lat: -1.650, lng: 29.850, type: "District Hospital" },
+    { name: "Ruli District Hospital", lat: -1.700, lng: 29.900, type: "District Hospital" },
+    { name: "Byumba Level Two Teaching Hospital", lat: -1.576, lng: 30.067, type: "Level Two Teaching Hospital" },
+    { name: "Ruhengeri Level Two Teaching Hospital", lat: -1.494, lng: 29.633, type: "Level Two Teaching Hospital" },
+    { name: "Kinihira Provincial Hospital", lat: -1.650, lng: 29.850, type: "Provincial Hospital" },
+    { name: "Rutongo District Hospital", lat: -1.700, lng: 29.900, type: "District Hospital" },
+
+    // Western Province
+    { name: "Kibuye Referral Hospital", lat: -2.060, lng: 29.350, type: "Referral Hospital" },
+    { name: "Kirinda District Hospital", lat: -2.250, lng: 29.300, type: "District Hospital" },
+    { name: "Mugonero District Hospital", lat: -2.200, lng: 29.250, type: "District Hospital" },
+    { name: "Kabaya District Hospital", lat: -1.800, lng: 29.300, type: "District Hospital" },
+    { name: "Muhororo District Hospital", lat: -1.900, lng: 29.400, type: "District Hospital" },
+    { name: "Shyira District Hospital", lat: -1.650, lng: 29.550, type: "District Hospital" },
+    { name: "Bushenge Provincial Hospital", lat: -2.350, lng: 29.150, type: "Provincial Hospital" },
+    { name: "Kibogora Level Two Teaching Hospital", lat: -2.400, lng: 29.100, type: "Level Two Teaching Hospital" },
+    { name: "Gisenyi District Hospital", lat: -1.709, lng: 29.258, type: "District Hospital" },
+    { name: "Gihundwe District Hospital", lat: -2.470, lng: 28.900, type: "District Hospital" },
+    { name: "Mibilizi District Hospital", lat: -2.500, lng: 28.950, type: "District Hospital" },
+    { name: "Murunda District Hospital", lat: -2.050, lng: 29.300, type: "District Hospital" },
+
+    // Eastern Province
+    { name: "Nyamata Level Two Teaching Hospital", lat: -2.200, lng: 30.150, type: "Level Two Teaching Hospital" },
+    { name: "Rilima Orthopedic Specialized Hospital", lat: -2.250, lng: 30.200, type: "Specialized Hospital" },
+    { name: "Kiziguro District Hospital", lat: -1.850, lng: 30.500, type: "District Hospital" },
+    { name: "Ngagarama District Hospital", lat: -1.900, lng: 30.450, type: "District Hospital" },
+    { name: "Gahini District Hospital", lat: -1.700, lng: 30.550, type: "District Hospital" },
+    { name: "Rwinkwavu District Hospital", lat: -2.050, lng: 30.650, type: "District Hospital" },
+    { name: "Kirehe District Hospital", lat: -2.400, lng: 30.750, type: "District Hospital" },
+    { name: "Kibungo Level Two Teaching Hospital", lat: -2.159, lng: 30.540, type: "Level Two Teaching Hospital" },
+    { name: "Gatunda District Hospital", lat: -1.350, lng: 30.200, type: "District Hospital" },
+    { name: "Nyagatere District Hospital", lat: -1.283, lng: 30.331, type: "District Hospital" },
+    { name: "Rwamagana Level Two Teaching Hospital", lat: -1.950, lng: 30.450, type: "Level Two Teaching Hospital" }
+];
+
+let map;
+let markers = [];
+
+function initMap() {
+    const rwandaCenter = { lat: -1.94, lng: 30.06 };
+    map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 8,
+        center: rwandaCenter
+    });
+
+    facilities.forEach(facility => {
+        const marker = new google.maps.Marker({
+            position: { lat: facility.lat, lng: facility.lng },
+            map: map,
+            title: facility.name,
+            icon: "http://maps.google.com/mapfiles/ms/icons/red-dot.png"
+        });
+
+        markers.push(marker);
+
+        const info = new google.maps.InfoWindow({
+            content: `
+                <strong>${facility.name}</strong><br>
+                ${facility.type || ''}<br>
+                <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${facility.lat},${facility.lng}">
+                    Navigate
+                </a>
+            `
+        });
+
+        marker.addListener("click", () => {
+            info.open(map, marker);
+            document.getElementById("searchBox").value = facility.name;
+            map.setZoom(13);
+            map.setCenter(marker.getPosition());
+        });
+    });
+
+    setupLocation();
+}
+
+function setupLocation() {
+    const checkbox = document.getElementById("useLocation");
+    checkbox.addEventListener("change", () => {
+        if (!checkbox.checked) return;
+
+        if (!navigator.geolocation) {
+            alert("Location not supported.");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                map.setCenter(userPos);
+                map.setZoom(11);
+
+                new google.maps.Marker({
+                    position: userPos,
+                    map: map,
+                    title: "Your location",
+                    icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                });
+
+                alert("Map centered on your location!");
+            },
+            () => {
+                alert("Location permission denied or unavailable.");
+                checkbox.checked = false;
+            }
+        );
+    });
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+    const selected = document.getElementById("searchBox").value.trim();
+    if (!selected) {
+        alert("Please select a health facility.");
+        return;
+    }
+    window.location.href = "fillform.html?facility=" + encodeURIComponent(selected);
+});
+
+window.onload = initMap;
+</script>
+
+</body>
+</html>

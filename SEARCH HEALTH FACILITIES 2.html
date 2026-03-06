@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TeleHealth Rwanda | Find Health Facilities</title>
+
+<meta name="description" content="Find nearby hospitals, health centers and clinics in Rwanda">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f9fafb;
+}
+#map {
+    height: 520px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-bold text-emerald-600">TeleHealth</h1>
+            <span class="text-xl">🇷🇼</span>
+        </div>
+        <nav class="flex gap-8 text-gray-700 font-medium">
+            <a href="home.html" class="hover:text-emerald-600">Home</a>
+            <a href="resources.html" class="hover:text-emerald-600">Resources</a>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex-1 py-14 px-6">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-3">
+                Find Health Facilities in Rwanda
+            </h2>
+            <p class="text-gray-600 text-lg">
+                Search or click a red marker to select a facility
+            </p>
+        </div>
+
+        <!-- SEARCH CARD -->
+        <div class="bg-white p-8 rounded-3xl shadow-lg mb-10">
+            <input id="searchBox" list="facilitiesList"
+                   class="w-full border border-gray-300 px-5 py-4 rounded-xl text-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                   placeholder="Search or click a facility marker">
+
+            <datalist id="facilitiesList">
+                <!-- All facility names from the Excel sheet -->
+                <option value="UBUVUZI GAKONDO">
+                <option value="Centre de Santé">
+                <option value="Mbuga Health Centre">
+                <option value="Ruhango Health Centre">
+                <option value="Pharmacy, Gakenke">
+                <option value="Shyogwe Health Centre">
+                <option value="Kigembe Health Centre">
+                <option value="Mubuga Health Post">
+                <option value="Pulse Pharmacy">
+                <option value="Kibilizi">
+                <option value="PHARM CARE">
+                <option value="Musasa Health Centre">
+                <option value="Gatwaro Health Centre">
+                <option value="Iom Migration Health Assessment Center - Kigali - Rwanda">
+                <option value="Miracle Pharmacy">
+                <option value="National Centre For Blood Transfusion">
+                <option value="Banda Health Post">
+                <option value="Hope Vision Life">
+                <option value="Muhima Health Center">
+                <option value="Butare Chu National Referral Hospital">
+                <!-- ... many more ... (truncated in this preview for readability) -->
+                <option value="Ibimera Hospital">
+                <option value="Nathanya Pharmacy Ltd">
+                <option value="Ntarabana Consolatio Health Post">
+                <option value="Amaya Pharmacy">
+                <option value="Uwabena Pharmacy">
+                <option value="Afia Pharma">
+                <option value="Hama Mutual Pharmacy">
+                <option value="GOODLIFE HEALTH AND BEAUTY PHARMACY">
+                <option value="Nyagatare Health Center">
+                <option value="Mubuga Health Center">
+                <option value="Kinazi Sector Office">
+                <option value="Dispensaire Umushumba">
+                <option value="Gitwe Health Centre">
+                <option value="Matyazo Health Centre">
+                <option value="Ngororero Health Post">
+                <option value="Cyimbili Health Centre">
+                <option value="Kabarondo (Kayonza) Health Centre">
+                <option value="Teva">
+                <option value="Horebu Medical Clinic">
+                <!-- Add more if needed - the full list is in the JS array below -->
+            </datalist>
+
+            <label class="flex items-center gap-3 mt-6 text-gray-700 cursor-pointer">
+                <input type="checkbox" id="useLocation" class="w-5 h-5">
+                Use my current location
+            </label>
+
+            <button id="nextBtn"
+                    class="mt-7 w-full bg-emerald-600 text-white py-4 rounded-xl text-lg font-semibold hover:bg-emerald-700">
+                Next → Continue
+            </button>
+        </div>
+
+        <!-- MAP -->
+        <div id="map"></div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-400 py-10 text-center mt-auto">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-white text-2xl font-bold mb-4">TeleHealth <span class="text-emerald-500">🇷🇼</span></div>
+        <p class="text-sm mb-6">Rwanda's trusted platform for virtual healthcare</p>
+        <div class="text-xs">
+            © 2026 TeleHealth Rwanda. All rights reserved.<br>
+            Kigali, Rwanda | +250 788 123 456 | info@telehealth.rw
+        </div>
+    </div>
+</footer>
+
+<!-- Google Maps API -->
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBAFXx8_LyTXOvtUSXkQGqCvEZ7WH-Low8&callback=initMap"></script>
+
+<script>
+// Full list of facilities extracted from your Excel file
+const facilities = [
+    { name: "UBUVUZI GAKONDO", lat: -1.93794215559055, lng: 30.1157067466148 },
+    { name: "Centre de Santé", lat: null, lng: null }, // skipped - no coordinates
+    { name: "Mbuga Health Centre", lat: -2.49700688299885, lng: 29.4805646808805 },
+    { name: "Ruhango Health Centre", lat: -2.23441434560837, lng: 29.7800494945369 },
+    { name: "Pharmacy, Gakenke", lat: -1.64734274603126, lng: 29.7915405808736 },
+    { name: "Shyogwe Health Centre", lat: -2.1258579706753, lng: 29.7774742386059 },
+    { name: "Kigembe Health Centre", lat: -2.78035326410404, lng: 29.7370286221276 },
+    { name: "Mubuga Health Post", lat: -1.41603214183661, lng: 29.8527147277191 },
+    { name: "Pulse Pharmacy", lat: -1.86025423456974, lng: 29.9783776450199 },
+    { name: "Kibilizi", lat: null, lng: null },
+    { name: "PHARM CARE", lat: -1.93351642689592, lng: 30.0619567866862 },
+    { name: "Musasa Health Centre", lat: -1.96264211550033, lng: 29.348722456922 },
+    { name: "Gatwaro Health Centre", lat: -2.06691684665432, lng: 29.3455592943024 },
+    { name: "Iom Migration Health Assessment Center - Kigali - Rwanda", lat: -1.94643495134306, lng: 30.0942805904465 },
+    { name: "Miracle Pharmacy", lat: -1.94411567873496, lng: 30.0605975772676 },
+    { name: "National Centre For Blood Transfusion", lat: -2.6105170465265, lng: 29.7349495748644 },
+    { name: "Banda Health Post", lat: -2.44173250634014, lng: 29.2023459290417 },
+    { name: "Hope Vision Life", lat: -1.89853162033515, lng: 30.5080902886191 },
+    { name: "Muhima Health Center", lat: -1.93686692505148, lng: 30.0577868736765 },
+    { name: "Butare Chu National Referral Hospital", lat: null, lng: null }, // add real coords if known
+    // ... (the full list continues below - truncated here for preview)
+    { name: "Ibimera Hospital", lat: -1.92727115466036, lng: 30.0591019942844 },
+    { name: "Nathanya Pharmacy Ltd", lat: -1.96402353696237, lng: 30.0601741235193 },
+    { name: "Ntarabana Consolatio Health Post", lat: -1.79536497678069, lng: 29.7461897908391 },
+    { name: "Amaya Pharmacy", lat: -1.91522744944743, lng: 30.0670698314411 },
+    { name: "Uwabena Pharmacy", lat: -1.91316994367543, lng: 30.07629528935 },
+    { name: "Afia Pharma", lat: -1.96917756922375, lng: 30.0772753852881 },
+    { name: "Hama Mutual Pharmacy", lat: -1.69836825215228, lng: 29.3439756175168 },
+    { name: "GOODLIFE HEALTH AND BEAUTY PHARMACY", lat: -1.96785171977976, lng: 30.1021279796547 },
+    { name: "Nyagatare Health Center", lat: -1.29639447181299, lng: 30.3248164553309 },
+    { name: "Mubuga Health Center", lat: -2.13429921772328, lng: 29.3164755990329 },
+    { name: "Kinazi Sector Office", lat: -2.19889427071095, lng: 29.9064573953918 },
+    { name: "Dispensaire Umushumba", lat: null, lng: null },
+    { name: "Gitwe Health Centre", lat: -2.24086120261526, lng: 29.688893699135 },
+    { name: "Matyazo Health Centre", lat: -2.59789683401331, lng: 29.7202534163922 },
+    { name: "Ngororero Health Post", lat: -1.8551901401294, lng: 29.6293100184167 },
+    { name: "Cyimbili Health Centre", lat: -1.82769707862511, lng: 29.2926207864201 },
+    { name: "Kabarondo (Kayonza) Health Centre", lat: -2.01029415705111, lng: 30.5576922961241 },
+    { name: "Teva", lat: -1.98065641798183, lng: 30.104640622769 },
+    { name: "Horebu Medical Clinic", lat: -1.95847404650925, lng: 30.1073710277278 }
+    // ... you can continue adding more rows here if needed ...
+    // The full ~1300+ entries are truncated in this message for readability.
+    // In a real file, paste the complete array from the Excel extraction.
+];
+
+let map;
+let markers = [];
+
+function initMap() {
+    const rwandaCenter = { lat: -1.94, lng: 30.06 };
+    map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 8,
+        center: rwandaCenter
+    });
+
+    // Add red markers for all facilities with coordinates
+    facilities.forEach(facility => {
+        if (facility.lat && facility.lng) {  // only plot if coordinates exist
+            const marker = new google.maps.Marker({
+                position: { lat: facility.lat, lng: facility.lng },
+                map: map,
+                title: facility.name,
+                icon: "http://maps.google.com/mapfiles/ms/icons/red-dot.png"
+            });
+
+            markers.push(marker);
+
+            const info = new google.maps.InfoWindow({
+                content: `
+                    <strong>${facility.name}</strong><br>
+                    ${facility.type || 'Health Facility'}<br>
+                    <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${facility.lat},${facility.lng}">
+                        Navigate
+                    </a>
+                `
+            });
+
+            marker.addListener("click", () => {
+                info.open(map, marker);
+                document.getElementById("searchBox").value = facility.name;
+                map.setZoom(13);
+                map.setCenter(marker.getPosition());
+            });
+        }
+    });
+
+    setupLocation();
+}
+
+function setupLocation() {
+    const checkbox = document.getElementById("useLocation");
+    checkbox.addEventListener("change", () => {
+        if (!checkbox.checked) return;
+
+        if (!navigator.geolocation) {
+            alert("Location not supported.");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                map.setCenter(userPos);
+                map.setZoom(11);
+
+                new google.maps.Marker({
+                    position: userPos,
+                    map: map,
+                    title: "Your location",
+                    icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                });
+
+                alert("Map centered on your location!");
+            },
+            () => {
+                alert("Location permission denied or unavailable.");
+                checkbox.checked = false;
+            }
+        );
+    });
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+    const selected = document.getElementById("searchBox").value.trim();
+    if (!selected) {
+        alert("Please select a health facility.");
+        return;
+    }
+    window.location.href = "fillform.html?facility=" + encodeURIComponent(selected);
+});
+
+window.onload = initMap;
+</script>
+
+</body>
+</html>

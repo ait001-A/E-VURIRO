@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Select your health insurance provider for TeleHealth Rwanda consultations">
+    <title>TeleHealth Rwanda | Select Insurance</title>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-x-3">
+                <div class="text-3xl font-bold tracking-tight text-emerald-600">TeleHealth</div>
+                <span class="text-2xl">🇷🇼</span>
+            </div>
+
+            <nav class="flex items-center gap-x-10 text-sm font-medium text-gray-700">
+                <a href="home.html" class="hover:text-emerald-600 transition-colors">Home</a>
+                <a href="resources.html" class="hover:text-emerald-600 transition-colors">Resources</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Select Your Insurance Provider
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Choose your health insurance to verify coverage and proceed with consultations. 
+                    All major Rwanda schemes are supported.
+                </p>
+            </div>
+
+            <!-- Insurance Options Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                
+                <!-- RAMA -->
+                <a href="rama.html" class="group bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                    <div class="p-8 text-center">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 text-emerald-600 rounded-2xl mb-6">
+                            <i class="fa-solid fa-shield-heart text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">RAMA</h3>
+                        <p class="text-gray-600 mb-6">
+                            Rwandaise d'Assurance Maladie (public sector employees & families)
+                        </p>
+                        <span class="inline-block px-8 py-3 bg-emerald-600 text-white rounded-2xl font-semibold group-hover:bg-emerald-700 transition">
+                            Select RAMA
+                        </span>
+                    </div>
+                </a>
+
+                <!-- RSSB -->
+                <a href="rssb.html" class="group bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                    <div class="p-8 text-center">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 text-emerald-600 rounded-2xl mb-6">
+                            <i class="fa-solid fa-briefcase-medical text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">RSSB</h3>
+                        <p class="text-gray-600 mb-6">
+                            Rwanda Social Security Board (private sector & informal workers)
+                        </p>
+                        <span class="inline-block px-8 py-3 bg-emerald-600 text-white rounded-2xl font-semibold group-hover:bg-emerald-700 transition">
+                            Select RSSB
+                        </span>
+                    </div>
+                </a>
+
+                <!-- MUSA / CBHI -->
+                <a href="musa-cbhi.html" class="group bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                    <div class="p-8 text-center">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 text-emerald-600 rounded-2xl mb-6">
+                            <i class="fa-solid fa-users-medical text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">MUSA / CBHI</h3>
+                        <p class="text-gray-600 mb-6">
+                            Mutuelle de Santé / Community-Based Health Insurance (most Rwandans)
+                        </p>
+                        <span class="inline-block px-8 py-3 bg-emerald-600 text-white rounded-2xl font-semibold group-hover:bg-emerald-700 transition">
+                            Select MUSA / CBHI
+                        </span>
+                    </div>
+                </a>
+
+                <!-- MMI -->
+                <a href="mmi.html" class="group bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                    <div class="p-8 text-center">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 text-emerald-600 rounded-2xl mb-6">
+                            <i class="fa-solid fa-hospital-user text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">MMI</h3>
+                        <p class="text-gray-600 mb-6">
+                            Military Medical Insurance (military personnel & dependents)
+                        </p>
+                        <span class="inline-block px-8 py-3 bg-emerald-600 text-white rounded-2xl font-semibold group-hover:bg-emerald-700 transition">
+                            Select MMI
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Trust Note -->
+            <div class="mt-12 text-center text-gray-600">
+                <p class="text-lg">
+                    All major Rwandan health insurance schemes are accepted. 
+                    Verification happens securely in the next step.
+                </p>
+                <p class="mt-2 text-sm">
+                    Compliant with Rwanda Ministry of Health guidelines & Law 058/2021 (data protection)
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="text-white text-2xl font-bold mb-4">TeleHealth <span class="text-emerald-500">🇷🇼</span></div>
+            <p class="text-sm mb-6">Rwanda's trusted platform for virtual healthcare</p>
+            <div class="text-xs">
+                &copy; 2026 TeleHealth Rwanda. All rights reserved.<br>
+                Kigali, Rwanda | +250 788 123 456 | info@telehealth.rw
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

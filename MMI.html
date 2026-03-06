@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enter your MMI details for TeleHealth Rwanda">
+    <title>TeleHealth Rwanda | MMI Insurance</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <!-- HEADER (same) -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-x-3">
+                <div class="text-3xl font-bold tracking-tight text-emerald-600">TeleHealth</div>
+                <span class="text-2xl">🇷🇼</span>
+            </div>
+            <nav class="flex items-center gap-x-10 text-sm font-medium text-gray-700">
+                <a href="home.html" class="hover:text-emerald-600 transition-colors">Home</a>
+                <a href="resources.html" class="hover:text-emerald-600 transition-colors">Resources</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 py-16 px-6">
+        <div class="max-w-md mx-auto">
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-bold text-gray-900 mb-3">MMI Insurance Details</h1>
+                <p class="text-gray-600">Please enter information exactly as registered with MMI.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl p-8">
+                <form id="mmiForm">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Full Name</label>
+                        <input type="text" name="fullname" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200"
+                               placeholder="Ngabo Eric">
+                        <small class="text-gray-500 block mt-1">
+                            Enter your full official name as it appears in MMI records (first name + last name).
+                        </small>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">MMI Number</label>
+                        <input type="text" name="mmiNumber" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200"
+                               placeholder="MMI-XXXXXXXXXX">
+                        <small class="text-gray-500 block mt-1">
+                            Enter your valid MMI insurance/membership number exactly as shown on your card or documents (no spaces).
+                        </small>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-2xl text-lg transition-all active:scale-95">
+                        Submit & Verify
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (same) -->
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="text-white text-2xl font-bold mb-4">TeleHealth <span class="text-emerald-500">🇷🇼</span></div>
+            <p class="text-sm mb-6">Rwanda's trusted platform for virtual healthcare</p>
+            <div class="text-xs">
+                &copy; 2026 TeleHealth Rwanda. All rights reserved.<br>
+                Kigali, Rwanda | +250 788 123 456 | info@telehealth.rw
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("mmiForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            window.location.href = "home1.html";
+        });
+    </script>
+</body>
+</html>

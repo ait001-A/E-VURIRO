@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TeleHealth Rwanda – Start Consultation</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f9fafb;
+    }
+    #header1 { z-index: 1000; }
+    #header2 { z-index: 999; top: 4.5rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1ST FIXED HEADER -->
+  <header id="header1" class="bg-white border-b shadow-sm fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl font-bold text-emerald-600">TeleHealth</span>
+        <span class="text-2xl">🇷🇼</span>
+      </div>
+      <nav class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="home1.html" class="text-gray-700 hover:text-emerald-600">Home</a>
+        <a href="#" class="text-gray-700 hover:text-emerald-600">Appointments</a>
+        <a href="#" class="text-gray-700 hover:text-emerald-600">Prescriptions</a>
+        <a href="#" class="text-gray-700 hover:text-emerald-600">Messages</a>
+        <a href="patient-profile.html" class="text-gray-700 hover:text-emerald-600">Profile</a>
+      </nav>
+      <button class="text-sm font-medium text-gray-700 hover:text-red-600">
+        Logout <i class="fa-solid fa-right-from-bracket ml-1"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2ND FIXED HEADER – Buttons -->
+  <header id="header2" class="bg-white border-b shadow-sm fixed w-full top-[4.5rem] z-40">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex justify-center md:justify-end gap-4 flex-wrap">
+      <button onclick="location.href='meetteam.html'"
+              class="action-btn bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl shadow transition-all active:scale-95">
+        <i class="fas fa-users mr-1"></i> Meet Team
+      </button>
+
+      <button onclick="location.href='consultation.html'"
+              class="action-btn bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl shadow transition-all active:scale-95">
+        <i class="fas fa-video mr-1"></i> Start Consultation
+      </button>
+
+      <button onclick="location.href='patientdashboard.html'"
+              class="action-btn bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl shadow transition-all active:scale-95">
+        <i class="fas fa-tachometer-alt mr-1"></i> Patient Dashboard
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 pt-[11.5rem] px-6">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Consultation Preparation Card -->
+      <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-10">
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full mb-6">
+            <i class="fas fa-video text-4xl"></i>
+          </div>
+          <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Ready to Start Your Consultation
+          </h1>
+          <p class="text-lg text-gray-600">
+            Patient: <span id="patientName" class="font-semibold text-emerald-700">AIME</span>
+          </p>
+          <p class="text-lg text-gray-600 mt-2">
+            Insurance: <span class="font-semibold text-green-700">MUSA / CBHI – Active & Verified</span>
+          </p>
+        </div>
+
+        <!-- Consultation Details -->
+        <div class="bg-gray-50 rounded-2xl p-6 mb-10 text-center md:text-left">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4 flex items-center justify-center md:justify-start gap-3">
+            <i class="fas fa-calendar-check text-emerald-600"></i>
+            Upcoming Consultation
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <p class="text-gray-600">Doctor</p>
+              <p class="text-xl font-bold">Dr. Uwimana Grace</p>
+              <p class="text-gray-600">General Medicine</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Date & Time</p>
+              <p class="text-xl font-bold">Tomorrow, 14:30 CAT</p>
+              <p class="text-gray-600">Duration: 20 minutes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prep Checklist -->
+        <div class="mb-10">
+          <h3 class="text-xl font-semibold mb-6 text-center md:text-left">
+            Before You Join – Quick Checklist
+          </h3>
+          <ul class="space-y-4 text-gray-700">
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check-circle text-emerald-600 mt-1 text-xl"></i>
+              <span>Stable internet connection (Wi-Fi recommended)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check-circle text-emerald-600 mt-1 text-xl"></i>
+              <span>Quiet, private space with good lighting</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check-circle text-emerald-600 mt-1 text-xl"></i>
+              <span>Charged phone/tablet/computer & working camera/microphone</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fas fa-check-circle text-emerald-600 mt-1 text-xl"></i>
+              <span>Have your symptoms list or questions ready</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Big Join Button – Now redirects to consultation-room.html -->
+        <div class="text-center">
+          <button onclick="location.href='consultation-room.html'"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white text-2xl font-bold px-12 py-8 rounded-3xl shadow-2xl transition-all active:scale-95 w-full md:w-auto">
+            <i class="fas fa-video mr-3"></i> Join Consultation Now
+          </button>
+          <p class="text-gray-500 mt-4 text-sm">
+            Starts in: <span class="font-medium">23 hours 45 minutes</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Support -->
+      <div class="text-center text-gray-600">
+        <p class="text-lg mb-4">Having issues? Contact support</p>
+        <div class="flex flex-wrap justify-center gap-6">
+          <a href="tel:+250788123456" class="inline-flex items-center gap-3 bg-gray-800 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-gray-900">
+            <i class="fas fa-phone"></i> Call Support
+          </a>
+          <a href="#" class="inline-flex items-center gap-3 bg-gray-800 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-gray-900">
+            <i class="fas fa-headset"></i> Live Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="text-white text-2xl font-bold mb-4">
+        TeleHealth <span class="text-emerald-500">🇷🇼</span>
+      </div>
+      <p class="text-sm mb-6">Rwanda's trusted platform for virtual healthcare</p>
+      <div class="text-xs">
+        © 2026 TeleHealth Rwanda. All rights reserved.<br>
+        Kigali, Rwanda | +250 788 123 456 | info@telehealth.rw
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
